@@ -1,0 +1,14 @@
+{
+  "name": "runway",
+  "version": "1.0.0",
+  "description": "Generate images, videos, music, speech, and sound effects with Runway (hosted MCP server + skills). Sign in with your Runway account; no API key needed.",
+  "author": {
+    "name": "Runway",
+    "url": "https://runway.com"
+  },
+  "homepage": "https://runway.com/mcp",
+  "repository": "https://github.com/runwayml/runway-mcp-plugin",
+  "license": "MIT",
+  "keywords": ["runway", "runwayml", "runway mcp", "gen-4.5", "aleph"],
+  "logo": "assets/logo.png"
+}

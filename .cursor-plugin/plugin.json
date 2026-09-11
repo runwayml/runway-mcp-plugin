@@ -1,0 +1,27 @@
+{
+  "name": "runway",
+  "displayName": "Runway",
+  "description": "Generate images, videos, music, speech, and sound effects with Runway — Gen-4.5, Aleph, Seedance, Kling, GPT Image and more — from Cursor and Grok Bot. Sign in with your Runway account; no API key needed.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Runway",
+    "email": "support@runwayml.com"
+  },
+  "publisher": "runway",
+  "homepage": "https://runway.com/mcp",
+  "repository": "https://github.com/runwayml/runway-mcp-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "runway",
+    "runwayml",
+    "runway mcp",
+    "gen-4.5",
+    "aleph",
+    "image-generation",
+    "video-generation",
+    "mcp"
+  ],
+  "category": "developer-tools",
+  "tags": ["media", "creative", "ai-generation", "video", "image", "audio"]
+}
