@@ -55,8 +55,8 @@ For reviewers:
 Cursor scans `~/.cursor/plugins/local/<plugin-name>/` for local plugins:
 
 ```bash
-git clone https://github.com/runwayml/runway-mcp-plugin-.git
-ln -s "$(pwd)/runway-mcp-plugin-" ~/.cursor/plugins/local/runway
+git clone https://github.com/runwayml/runway-mcp-plugin.git
+ln -s "$(pwd)/runway-mcp-plugin" ~/.cursor/plugins/local/runway
 ```
 
 Reload Cursor (`Cmd-Shift-P` → **Developer: Reload Window**). Verify **Customize → Plugins** lists Runway and **Customize → MCPs** shows `runway`; the first connection prompts you to sign in.
@@ -64,7 +64,7 @@ Reload Cursor (`Cmd-Shift-P` → **Developer: Reload Window**). Verify **Customi
 For Grok Build, test the checkout as a local marketplace:
 
 ```bash
-grok plugin marketplace add /absolute/path/to/runway-mcp-plugin-
+grok plugin marketplace add /absolute/path/to/runway-mcp-plugin
 grok plugin install runway --trust
 ```
 
@@ -79,7 +79,7 @@ then reload Cursor.
 ## Support
 
 - Help center: [help.runwayml.com](https://help.runwayml.com/hc/en-us/articles/51931843164691-Connecting-to-Runway-MCP)
-- Issues: [github.com/runwayml/runway-mcp-plugin-/issues](https://github.com/runwayml/runway-mcp-plugin-/issues)
+- Issues: [github.com/runwayml/runway-mcp-plugin/issues](https://github.com/runwayml/runway-mcp-plugin/issues)
 
 ## License
 
