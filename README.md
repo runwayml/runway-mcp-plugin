@@ -56,7 +56,7 @@ Cursor scans `~/.cursor/plugins/local/<plugin-name>/` for local plugins:
 
 ```bash
 git clone https://github.com/runwayml/runway-mcp-plugin-.git
-ln -s "$(pwd)/runway-mcp-plugin" ~/.cursor/plugins/local/runway
+ln -s "$(pwd)/runway-mcp-plugin-" ~/.cursor/plugins/local/runway
 ```
 
 Reload Cursor (`Cmd-Shift-P` → **Developer: Reload Window**). Verify **Customize → Plugins** lists Runway and **Customize → MCPs** shows `runway`; the first connection prompts you to sign in.
@@ -64,7 +64,7 @@ Reload Cursor (`Cmd-Shift-P` → **Developer: Reload Window**). Verify **Customi
 For Grok Build, test the checkout as a local marketplace:
 
 ```bash
-grok plugin marketplace add /absolute/path/to/runway-mcp-plugin
+grok plugin marketplace add /absolute/path/to/runway-mcp-plugin-
 grok plugin install runway --trust
 ```
 
