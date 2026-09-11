@@ -7,7 +7,7 @@
     "url": "https://runway.com"
   },
   "homepage": "https://runway.com/mcp",
-  "repository": "https://github.com/runwayml/runway-mcp-plugin",
+  "repository": "https://github.com/runwayml/runway-mcp-plugin-",
   "license": "MIT",
   "keywords": ["runway", "runwayml", "runway mcp", "gen-4.5", "aleph"],
   "logo": "assets/logo.png"

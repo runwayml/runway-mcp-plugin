@@ -9,7 +9,7 @@
   },
   "publisher": "runway",
   "homepage": "https://runway.com/mcp",
-  "repository": "https://github.com/runwayml/runway-mcp-plugin",
+  "repository": "https://github.com/runwayml/runway-mcp-plugin-",
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [

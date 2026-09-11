@@ -55,7 +55,7 @@ For reviewers:
 Cursor scans `~/.cursor/plugins/local/<plugin-name>/` for local plugins:
 
 ```bash
-git clone https://github.com/runwayml/runway-mcp-plugin.git
+git clone https://github.com/runwayml/runway-mcp-plugin-.git
 ln -s "$(pwd)/runway-mcp-plugin" ~/.cursor/plugins/local/runway
 ```
 
@@ -79,7 +79,7 @@ then reload Cursor.
 ## Support
 
 - Help center: [help.runwayml.com](https://help.runwayml.com/hc/en-us/articles/51931843164691-Connecting-to-Runway-MCP)
-- Issues: [github.com/runwayml/runway-mcp-plugin/issues](https://github.com/runwayml/runway-mcp-plugin/issues)
+- Issues: [github.com/runwayml/runway-mcp-plugin-/issues](https://github.com/runwayml/runway-mcp-plugin-/issues)
 
 ## License
 
