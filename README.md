@@ -49,7 +49,7 @@ For reviewers:
 
 - The plugin makes no network calls itself. It configures the agent to talk to `https://mcp.runwayml.com/mcp` (Streamable HTTP).
 - Authentication is OAuth 2.1 with PKCE and dynamic client registration, delegated to `auth.runwayml.com`. The user signs in with their Runway account in the browser. No API keys or secrets are stored in this repository or requested from the user.
-- Tools that create media consume credits on the user's Runway plan and announce this in their descriptions. Purchases happen on runway.com, never in chat.
+- Tools that create media consume credits on the user's Runway plan and announce this in their descriptions. Payment is completed on Runway's checkout page in the browser, never in chat.
 - No hooks, no shell commands, no bundled binaries.
 
 ## Local development

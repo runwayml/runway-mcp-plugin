@@ -11,9 +11,9 @@ Serials tools are available in Grok Bot. If `microdrama_open_series` is not in y
 
 ## Steps
 
-1. **Start.** With no story yet, call `microdrama_open_series` with `ideas: true`, list the plots in chat and ask the user to pick one or describe their own. With a story, premise or script, go straight to step 2. To continue a series, call `microdrama_open_series` without `ideas`.
+1. **Start.** With no story yet, call `microdrama_open_series` with `ideas: true`. If no card appears, list the plots in chat, or only those that fit the kind of story asked for. Ask the user to pick one or describe their own. With a story, premise or script, go straight to step 2. To continue a series, call `microdrama_open_series` without `ideas`.
 2. **Plan.** Save one episode at a time with `microdrama_save_plan`. Saving is free.
-3. **Generate.** Call `microdrama_generate` for one step at a time: `cast`, `preview` or `final`. Before each step, show the plan and its exact price in chat and wait for a clear yes.
+3. **Generate.** Call `microdrama_generate` for one step at a time: `cast`, `preview` or `final`. Before each step, show the plan and its exact price and wait for a clear yes. If the user already approved that step on a card, do not ask again.
 4. **Check.** Use `microdrama_open_series` to see progress. It is free.
 
 ## Rules

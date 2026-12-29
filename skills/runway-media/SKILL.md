@@ -13,15 +13,19 @@ The Runway MCP server (`https://mcp.runwayml.com/mcp`) provides the tools. Their
 
 1. Runway MCP is connected and the user has signed in. If a tool returns an auth error, ask the user to reconnect the Runway plugin.
 2. Confirm the deliverable: image, single video, multi-shot story, edit of existing footage, new ratio, or audio.
-3. Generations use Runway credits. For anything beyond one quick generation, price it with `estimate_cost`, tell the user and confirm.
+3. Generations use Runway credits. For anything beyond one quick generation, tell the user the cost and confirm. `estimate_cost` prices `generate_image` and `generate_video` only, and its media must already be on Runway. For other tools, use the cost in the tool's description.
 
 ## Pick the tool
+
+For a social thumbnail or cover image, a mood board, or a new shape for an existing image, call `get_skill` with `social-thumbnail`, `mood-board` or `resize-image` first and follow it.
 
 | Intent | Tool |
 | --- | --- |
 | New image, or an edit of one | `generate_image` (pass the source in `referenceImages`) |
 | Text to video, photo to video | `generate_video` (`startFrame` for a photo) |
-| Restyle a whole clip, extend it, or copy its motion onto a character | `generate_video` with `referenceVideo` |
+| Restyle a whole clip | `generate_video` with `referenceVideo` and `referenceVideoMode: "edit"` |
+| Make a clip longer | `generate_video` with `referenceVideo` and `referenceVideoMode: "extend"` |
+| Copy a clip's motion onto a character | `generate_video` with `referenceVideo` |
 | Change one thing in a clip, keep the rest | `edit_video` |
 | Replace a person or character in a clip | `swap_character` |
 | New aspect ratio for a clip, without cropping | `expand_video` |
@@ -34,7 +38,7 @@ The Runway MCP server (`https://mcp.runwayml.com/mcp`) provides the tools. Their
 | 3D model | `generate_3d_model` |
 | Background removal | `remove_image_background`, `remove_video_background` |
 | Higher resolution / frame rate / HDR | `upscale_image`, `upscale_video` / `enhance_frame_rate` / `convert_video_to_hdr` |
-| Describe or check a video, image or audio clip | `analyze_video`, `analyze_image`, `analyze_audio` |
+| Describe or check a video, image or audio clip | `analyze_video`, `analyze_image`, `analyze_audio`. These use credits: if you can already see the image, answer from it |
 | Which models exist / one model's options | `list_models` / `get_model` |
 | Use an earlier asset / let the user browse | `search_asset` / `show_library` |
 | Brand assets | `list_brand_kits`, `get_brand_kit` |
@@ -44,9 +48,11 @@ The Runway MCP server (`https://mcp.runwayml.com/mcp`) provides the tools. Their
 ## Inputs
 
 - Public HTTPS or Runway-hosted URLs pass straight through.
-- Attachments and local files: `init_upload` → PUT the bytes to the returned URL(s) → `complete_upload` → use the returned asset URL.
+- Attachments and local files: `init_upload` → PUT the bytes to the returned URL(s) → `complete_upload` → use the returned asset URL, and the asset ID where the tool takes one.
 - Output of an earlier Runway call: pass its `taskId` where the tool accepts one instead of copying a signed URL.
 - Never pass local filesystem paths as URLs.
+- With `referenceVideo`, pass `durationSeconds` when you know it. An unknown length can cost more. Leave out `referenceVideoMode` if the user chose a model that does not take it.
+- If a start frame's shape differs from the ratio the user asked for, say the video may follow the photo's shape and get an OK before generating.
 
 ## Results
 
