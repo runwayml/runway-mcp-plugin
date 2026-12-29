@@ -1,50 +1,60 @@
 ---
 name: runway-media
-description: Generate and edit images, video, music, speech, and sound effects with Runway MCP. Use when the user asks to create, animate, edit, restyle, expand, upscale, localize, or clean up visual or audio media, or asks about their Runway assets, credits, or plan.
+description: Make and edit AI video, images, voiceovers, music, sound effects and 3D models with Runway. Use when the user asks to make a video, animate a photo, create a talking avatar, swap a character, or edit, extend, join, caption, upscale or clean up footage. Also use to generate or edit an image, make a voiceover or song, analyze or transcribe media, or find earlier Runway work, credits or plan. For ads use runway-ads. For stories told in episodes use runway-serials.
 ---
 
-# Runway media generation
+# Runway media
 
 > Not for: general questions about AI video that need no generation or account data. Not for: writing tasks with no media output.
 
-The Runway MCP server (`https://mcp.runwayml.com/mcp`) exposes the tools; their descriptions carry current models, ratios, durations, and credit notes. Read them before choosing parameters.
+The Runway MCP server (`https://mcp.runwayml.com/mcp`) provides the tools. Their descriptions carry the current models, ratios, durations and prices, so trust them over this file. When you are unsure which tool fits, call `get_skill` with `runway` for the current guide.
 
 ## Before you start
 
-1. Runway MCP is connected and the user has signed in (a workspace is selected). If a tool returns an auth error, ask the user to reconnect the Runway plugin.
-2. Confirm what the user wants as the *deliverable*: image, single video, multi-shot story, edit of existing footage, ratio change, audio.
-3. Generations consume Runway credits. For anything beyond a single quick generation, state the rough cost and confirm.
+1. Runway MCP is connected and the user has signed in. If a tool returns an auth error, ask the user to reconnect the Runway plugin.
+2. Confirm the deliverable: image, single video, multi-shot story, edit of existing footage, new ratio, or audio.
+3. Generations use Runway credits. For anything beyond one quick generation, price it with `estimate_cost`, tell the user and confirm.
 
 ## Pick the tool
 
 | Intent | Tool |
 | --- | --- |
-| New image | `generate_image` |
-| Text-to-video, image-to-video | `generate_video` (`startFrame` for i2v) |
-| Restyle / transform a whole clip | `generate_video` with `referenceVideo` |
+| New image, or an edit of one | `generate_image` (pass the source in `referenceImages`) |
+| Text to video, photo to video | `generate_video` (`startFrame` for a photo) |
+| Restyle a whole clip, extend it, or copy its motion onto a character | `generate_video` with `referenceVideo` |
 | Change one thing in a clip, keep the rest | `edit_video` |
-| New aspect ratio for a clip (uncrop) | `expand_video` |
-| Multi-scene story from one prompt | `generate_multishot_video` |
-| Product URL or product image to ad | `generate_product_marketing_video` |
-| Same ad in another language | `localize_ad` |
-| Music / sound effect / voice | `generate_music` / `generate_sound_effect` / `generate_speech` |
-| Background removal, upscale, HDR | `remove_*_background`, `upscale_*`, `convert_video_to_hdr` |
-| Saved workflows | `list_workflows`, `get_workflow`, `run_workflow` |
-| Assets, account, credits | `list_recent`, `whoami`, `list_workspaces`, `show_plans_and_credits` |
+| Replace a person or character in a clip | `swap_character` |
+| New aspect ratio for a clip, without cropping | `expand_video` |
+| Three to five connected scenes from one story | `generate_multishot_video` |
+| Person or character speaking a script or recording | `generate_talking_video`; save a reusable one with `create_character` |
+| Join clips / add sound to a clip / grab a frame | `stitch_videos` / `add_audio_to_video` / `extract_frame` |
+| Captions | `transcribe_media`, then `add_captions` |
+| Voice / music / sound effect | `generate_speech` (`search_voices` to choose a voice) / `generate_music` / `generate_sound_effect` |
+| Speech in another language, as audio | `translate_video_audio` |
+| 3D model | `generate_3d_model` |
+| Background removal | `remove_image_background`, `remove_video_background` |
+| Higher resolution / frame rate / HDR | `upscale_image`, `upscale_video` / `enhance_frame_rate` / `convert_video_to_hdr` |
+| Describe or check a video, image or audio clip | `analyze_video`, `analyze_image`, `analyze_audio` |
+| Which models exist / one model's options | `list_models` / `get_model` |
+| Use an earlier asset / let the user browse | `search_asset` / `show_library` |
+| Brand assets | `list_brand_kits`, `get_brand_kit` |
+| Share link | `share_asset`, only when the user asks |
+| Account, credits, plan | `whoami`, `list_workspaces`, `show_plans_and_credits` |
 
 ## Inputs
 
 - Public HTTPS or Runway-hosted URLs pass straight through.
-- Local files: `init_upload` → PUT bytes to the returned URL(s) (the tool returns ready-to-run curl commands) → `complete_upload` → use the returned asset URL.
+- Attachments and local files: `init_upload` → PUT the bytes to the returned URL(s) → `complete_upload` → use the returned asset URL.
 - Output of an earlier Runway call: pass its `taskId` where the tool accepts one instead of copying a signed URL.
 - Never pass local filesystem paths as URLs.
 
 ## Results
 
-Generation tools return a task ID immediately. Say generation is in progress. Where an inline viewer renders, it polls by itself. Otherwise call `get_task` at a reasonable interval and report the asset URL when `kind` is `image`, `video`, or `audio`. On `task_failed`, relay the categorized `title` and `hint` rather than retrying blindly.
+Generation tools return a task ID immediately. Say generation is in progress. Where an inline viewer renders, it updates by itself. Otherwise call `get_task` at a reasonable interval and report the asset URL. On `task_failed`, relay the `title` and `hint` rather than retrying blindly.
 
 ## Don't
 
-- Invent model IDs, ratios, durations, or defaults — omit a parameter to get the tool's default.
+- Invent model IDs, ratios, durations or defaults. Omit a parameter to get the tool's default.
+- Switch a model the user chose without asking.
 - Escalate a simple request into a workflow graph.
-- Mention provider-specific storage services; say "Runway-hosted asset".
+- Mention provider-specific storage services. Say "Runway-hosted asset".

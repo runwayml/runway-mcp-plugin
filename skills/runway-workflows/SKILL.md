@@ -7,14 +7,15 @@ description: Build, inspect, validate, and run Runway editor workflow graphs via
 
 > Not for: one-shot `generate_image` / `generate_video` — use the `runway-media` skill. Not for: published Workflow Apps.
 
-Domain knowledge (port types, node catalog, model modes, worked examples) lives in the server's MCP resources, which are always current. Do not copy tables into this skill.
+Domain knowledge (port types, node catalog, model modes, worked examples) comes from the server and is always current. Do not copy tables into this skill.
 
 ## Before you start
 
 1. Runway MCP connected, workspace selected.
-2. Read the resources: `runway://docs/workflows/overview`, then `authoring`, `models`, `catalog`, and `examples`.
-3. `list_workflows` → `get_workflow` with `include_graph: true` on a similar template. **Copy** that graph shape; do not invent `{ type, config, inputs }` or human-readable ids like `input_photo`.
-4. Sketch the pipeline as a mermaid `flowchart LR` and show it to the user with inputs, node count, and estimated credits before writing JSON.
+2. To design a new workflow, call `get_skill` with `workflow-builder` and follow it.
+3. Read the guides with `get_workflow_docs`: `authoring` first, then `models`, `node-catalog` and `examples`.
+4. `list_workflows` → `get_workflow` with `include_graph: true` on a similar template. **Copy** that graph shape; do not invent `{ type, config, inputs }` or human-readable ids like `input_photo`.
+5. Sketch the pipeline as a mermaid `flowchart LR` and show it to the user with inputs, node count, and estimated credits before writing JSON.
 
 ## Author and run
 
