@@ -33,7 +33,7 @@ Natural-language entrypoint for Runway. Interpret the request, keep the user's c
 ## Routing
 
 - **An ad**, from a brief, product photo or product page link, or a new version of one → `create_ad`, then follow it with `get_agent_run`. Use the `runway-ads` skill for the steps.
-- **Microdrama, short drama, web series or any story in episodes** → `microdrama_open_series` for ideas or a saved series, `microdrama_save_plan` for a new story. Use the `runway-serials` skill for the steps. Never use `generate_video` or `generate_multishot_video` for these. Available in Grok Bot.
+- **Microdrama, short drama, web series or any story in episodes** → `microdrama_open_series` for ideas or a saved series, `microdrama_save_plan` for a new story. Use the `runway-serials` skill for the steps. Never use `generate_video` or `generate_multishot_video` for these.
 - **One image** → `generate_image`. For a social thumbnail, a mood board or a new shape for an existing image, call `get_skill` with `social-thumbnail`, `mood-board` or `resize-image` first.
 - **Video from text, or animate an image** → `generate_video` (pass the image as `startFrame`). **Restyle or extend a whole video** → `generate_video` with `referenceVideo` and `referenceVideoMode` set to `edit` or `extend`, on models that take it.
 - **Targeted edit of existing footage** ("change only X, keep everything else") → `edit_video`.

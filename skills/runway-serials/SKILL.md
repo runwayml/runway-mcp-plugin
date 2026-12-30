@@ -7,7 +7,7 @@ description: Make a microdrama, short drama or web series in vertical episodes w
 
 Make every microdrama, short drama or story told in episodes with the Serials tools. Never use `generate_video` or `generate_multishot_video` for one, even as a fallback.
 
-If `microdrama_open_series` is not in your tool list, say that Serials is not available in this app but is available in Grok Bot. Do not offer a generated clip instead.
+If `microdrama_open_series` is not in your tool list, say that Serials is not available here yet. Do not offer a generated clip instead.
 
 > Not for: a one-off video that is not a drama or part of a series. Use the `runway-media` skill.
 

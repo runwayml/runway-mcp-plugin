@@ -38,7 +38,7 @@ Add `https://mcp.runwayml.com/mcp` as a remote MCP server and sign in with Runwa
 | `commands/runway.md` | `/runway <request>` — routes a natural-language request to the right tool |
 | `skills/runway-media/SKILL.md` | Video, image, audio and 3D generation, editing and finishing |
 | `skills/runway-ads/SKILL.md` | Static and video ads with Ad Director |
-| `skills/runway-serials/SKILL.md` | Microdramas and other stories told in episodes (Grok Bot) |
+| `skills/runway-serials/SKILL.md` | Microdramas and other stories told in episodes |
 | `skills/runway-workflows/SKILL.md` | Authoring and running multi-step Runway workflow graphs |
 | `.cursor-plugin/plugin.json` | Plugin manifest and listing text for Grok Bot and Cursor |
 | `.grok-plugin/plugin.json` | Grok Build plugin manifest |
