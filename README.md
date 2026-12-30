@@ -1,8 +1,8 @@
 # Runway plugin
 
-Generate images, videos, music, speech, and sound effects with [Runway](https://runway.com) from Cursor, Grok Bot, and Grok Build.
+Make AI videos, ads, voiceovers and images with [Runway](https://runway.com) from Cursor, Grok Bot, and Grok Build.
 
-The plugin is a thin wrapper around Runway's hosted MCP server at `https://mcp.runwayml.com/mcp`. It adds a `/runway` command and two skills that teach the agent which Runway tool to use and how to handle uploads, async tasks, and credits. Sign in with your Runway account when prompted — no API key is needed; generations use your existing Runway plan.
+The plugin is a thin wrapper around Runway's hosted MCP server at `https://mcp.runwayml.com/mcp`. It adds a `/runway` command and four skills that teach the agent which Runway tool to use and how to handle uploads, async tasks, and credits. Sign in with your Runway account when prompted — no API key is needed; generations use your existing Runway plan.
 
 ## Installation
 
@@ -36,9 +36,11 @@ Add `https://mcp.runwayml.com/mcp` as a remote MCP server and sign in with Runwa
 | --- | --- |
 | `mcp.json` / `.mcp.json` | Points at the hosted Runway MCP server (Cursor and Grok Build formats) |
 | `commands/runway.md` | `/runway <request>` — routes a natural-language request to the right tool |
-| `skills/runway-media/SKILL.md` | Single-shot image, video, and audio generation and editing |
+| `skills/runway-media/SKILL.md` | Video, image, audio and 3D generation, editing and finishing |
+| `skills/runway-ads/SKILL.md` | Static and video ads with Ad Director |
+| `skills/runway-serials/SKILL.md` | Microdramas and other stories told in episodes (Grok Bot) |
 | `skills/runway-workflows/SKILL.md` | Authoring and running multi-step Runway workflow graphs |
-| `.cursor-plugin/plugin.json` | Cursor Plugin manifest |
+| `.cursor-plugin/plugin.json` | Plugin manifest and listing text for Grok Bot and Cursor |
 | `.grok-plugin/plugin.json` | Grok Build plugin manifest |
 
 ## Network endpoints and credentials
@@ -47,7 +49,7 @@ For reviewers:
 
 - The plugin makes no network calls itself. It configures the agent to talk to `https://mcp.runwayml.com/mcp` (Streamable HTTP).
 - Authentication is OAuth 2.1 with PKCE and dynamic client registration, delegated to `auth.runwayml.com`. The user signs in with their Runway account in the browser. No API keys or secrets are stored in this repository or requested from the user.
-- Tools that create media consume credits on the user's Runway plan and announce this in their descriptions. Purchases happen on runway.com, never in chat.
+- Tools that create media consume credits on the user's Runway plan and announce this in their descriptions. Payment is completed on Runway's checkout page in the browser, never in chat.
 - No hooks, no shell commands, no bundled binaries.
 
 ## Local development
