@@ -17,6 +17,8 @@ The Runway MCP server (`https://mcp.runwayml.com/mcp`) provides the tools. Their
 
 ## Pick the tool
 
+For a microdrama, short drama or any story told in episodes, use the `runway-serials` skill, not the tools below.
+
 For a social thumbnail or cover image, a mood board, or a new shape for an existing image, call `get_skill` with `social-thumbnail`, `mood-board` or `resize-image` first and follow it.
 
 | Intent | Tool |
@@ -29,7 +31,7 @@ For a social thumbnail or cover image, a mood board, or a new shape for an exist
 | Change one thing in a clip, keep the rest | `edit_video` |
 | Replace a person or character in a clip | `swap_character` |
 | New aspect ratio for a clip, without cropping | `expand_video` |
-| Three to five connected scenes from one story | `generate_multishot_video` |
+| One video with three to five connected scenes | `generate_multishot_video` |
 | Person or character speaking a script or recording | `generate_talking_video`; save a reusable one with `create_character` |
 | Join clips / add sound to a clip / grab a frame | `stitch_videos` / `add_audio_to_video` / `extract_frame` |
 | Captions | `transcribe_media`, then `add_captions` |
